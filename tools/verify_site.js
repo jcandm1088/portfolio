@@ -1,0 +1,120 @@
+/* Content-fidelity and function checks for the rendered portfolio.
+
+   Usage:
+     python3 tools/extract_source.py "/path/to/source.docx" > /tmp/source.json
+     (serve the folder that CONTAINS the repo, so the site lives under /portfolio/)
+     node tools/verify_site.js /tmp/source.json http://localhost:8766/portfolio/
+
+   Requires Playwright (Chromium). Compares the text a browser actually renders
+   against paragraphs extracted independently from the Word document. Only
+   whitespace is normalised; every other character must match exactly. */
+const { chromium } = require("playwright");
+const fs = require("fs");
+
+const [srcPath, base] = process.argv.slice(2);
+const src = JSON.parse(fs.readFileSync(srcPath, "utf8")).paragraphs;
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+const results = [];
+const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail });
+
+const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
+  "What I changed.", "Limits and supervision.", "What this shows.", "See it."];
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const failedRequests = [];
+  page.on("response", (r) => { if (r.status() >= 400) failedRequests.push(`${r.status()} ${r.url()}`); });
+  await page.goto(base, { waitUntil: "networkidle" });
+
+  const dom = await page.evaluate(() => {
+    const t = (el) => (el ? el.innerText : null);
+    const out = { blocks: [], heads: {}, hrefs: {} };
+    document.querySelectorAll("[data-src],[data-src-lead],[data-src-heading]").forEach((el) => {
+      if (el.dataset.src) out.blocks.push({ id: el.dataset.src, text: t(el) });
+      if (el.dataset.srcHeading) {
+        const h2 = el.closest(".entry__head").querySelector("h2");
+        // textContent, not innerText: the "Entry N" label is uppercased by CSS only.
+        out.blocks.push({ id: el.dataset.srcHeading, text: `${el.textContent} - ${t(h2)}` });
+      }
+      if (el.dataset.srcLead) {
+        const id = el.dataset.srcLead;
+        const body = document.querySelector(`[data-src-body="${id}"]`);
+        out.blocks.push({ id, text: `${t(el)} ${t(body)}`, lead: t(el) });
+        const a = body.querySelector("a[href^='http']");
+        if (a) out.hrefs[id] = a.getAttribute("href");
+      }
+    });
+    const li = document.querySelector("[data-src-href]");
+    out.blocks.push({ id: li.dataset.srcHref, text: li.getAttribute("href"), hrefOnly: true });
+    return out;
+  });
+
+  // 1. Every non-empty source paragraph appears on the page, exactly, once.
+  const byId = {};
+  dom.blocks.forEach((b) => { (byId[b.id] = byId[b.id] || []).push(b); });
+  // The page tags each block with its paragraph number in the .docx (e.g. "P12").
+  // Sorted by that number, the blocks must line up one-to-one with the
+  // non-empty source paragraphs.
+  const ids = Object.keys(byId).sort((a, b) => +a.slice(1) - +b.slice(1));
+  check("source paragraph count matches rendered blocks", ids.length === src.length,
+    `source=${src.length} rendered=${ids.length}`);
+  ids.forEach((id, i) => {
+    const want = norm(src[i] || "");
+    const got = norm(byId[id][0].text || "");
+    const ok = byId[id].length === 1 && want === got;
+    check(`text ${id}`, ok, ok ? "" : `\n    SOURCE:  ${want}\n    WEBSITE: ${got}`);
+  });
+
+  // 2. Eight subheadings per entry, in order.
+  const entries = await page.$$eval("article.entry", (arts) => arts.map((a) =>
+    [...a.querySelectorAll("[data-src-lead]")].map((e) => e.innerText.trim())));
+  check("three entries present", entries.length === 3, `found ${entries.length}`);
+  entries.forEach((leads, i) => check(`entry ${i + 1}: 8 subheadings in order`,
+    JSON.stringify(leads) === JSON.stringify(LEADS), leads.join(" | ")));
+
+  // 3. Project links exactly match the source URLs; DOM order of blocks follows the source order.
+  for (const [id, href] of Object.entries(dom.hrefs)) {
+    const srcText = src[ids.indexOf(id)];
+    check(`See it URL ${id} matches source`, srcText.includes(href) && !href.endsWith("."), href);
+    const buttons = await page.$$eval(`a.button--primary[href="${href}"]`, (a) => a.length);
+    check(`live-project buttons use same URL (${href})`, buttons === 2, `${buttons} buttons`);
+  }
+  const domOrder = dom.blocks.map((b) => b.id);
+  const sorted = [...domOrder].filter((v, i, a) => a.indexOf(v) === i);
+  check("content order follows source order (P3 link handled separately)",
+    JSON.stringify(sorted.filter((x) => x !== "P3")) === JSON.stringify(ids.filter((x) => x !== "P3")));
+
+  // 4. Everything visible in <main> that is NOT source prose (for human review).
+  const extra = await page.evaluate(() => {
+    const skip = (n) => n.parentElement.closest("[data-src],[data-src-lead],[data-src-body],[data-src-heading],.entry__title,.index__name,script,style");
+    const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+    const s = new Set(); let n;
+    while ((n = w.nextNode())) { const v = n.nodeValue.trim(); if (v && !skip(n) && n.parentElement.offsetParent !== null) s.add(v); }
+    return [...s];
+  });
+
+  // 5. Internal anchors resolve; assets load.
+  const anchors = await page.$$eval("a[href^='#']", (as) => as.map((a) => a.getAttribute("href")));
+  const missing = await page.evaluate((as) => as.filter((h) => h !== "#" && !document.querySelector(h)), anchors);
+  check("all internal anchors resolve", missing.length === 0, missing.join(", "));
+  const assets = await page.evaluate(() => [
+    ...[...document.querySelectorAll("a.zoom, a[href$='.pdf']")].map((a) => a.href),
+    ...[...document.images].map((i) => i.currentSrc || i.src)].filter(Boolean));
+  const bad = [];
+  for (const u of [...new Set(assets)]) {
+    const r = await page.request.get(u);
+    if (!r.ok()) bad.push(`${r.status()} ${u}`);
+  }
+  check(`all ${new Set(assets).size} image/PDF assets return 200`, bad.length === 0, bad.join("\n"));
+  check("no failed network requests on load", failedRequests.length === 0, failedRequests.join("\n"));
+
+  await browser.close();
+
+  const failed = results.filter((r) => !r.ok);
+  results.forEach((r) => console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}${r.detail && !r.ok ? "  " + r.detail : ""}`));
+  console.log(`\nInterface text outside the source prose (review that none of it is a substantive claim):`);
+  extra.forEach((e) => console.log(`  · ${e}`));
+  console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
+  process.exit(failed.length ? 1 : 0);
+})();

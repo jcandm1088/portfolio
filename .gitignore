@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------
+# Publication guard for a PUBLIC repository.
+# Images and the sample PDF stay out of git until the author
+# approves each one for public use. To approve an asset, add a
+# "!" exception line below for that file and commit it.
+# ---------------------------------------------------------------
+assets/media/**
+!assets/media/
+!assets/media/*/
+
+# Original source materials and working files never belong here
+*.docx
+*.doc
+source/
+originals/
+review/
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
