@@ -7,7 +7,7 @@ index.html              the page
 assets/css/styles.css   design tokens and layout
 assets/js/site.js       mobile menu, section highlight, back-to-top, image enlargement
 assets/fonts/           Libre Baskerville and Inter (woff2) + licenses
-assets/media/           screenshots, headshot, sample PDF (git-ignored until approved)
+assets/media/           screenshots and headshot (git-ignored until approved)
 tools/                  content-fidelity check against the source document
 ```
 
@@ -23,7 +23,7 @@ Then visit http://localhost:8000/portfolio/
 
 ## Media and publication
 
-`assets/media/` is excluded by `.gitignore`. Each image or PDF is added to the repository only after the author approves it for public use (add a `!` exception line for that file in `.gitignore`).
+`assets/media/` is excluded by `.gitignore`. Each image is added to the repository only after the author approves it for public use (add a `!` exception line for that file in `.gitignore`).
 
 ## Content check
 
