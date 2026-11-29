@@ -275,6 +275,10 @@
           <h3 class="part__head" id="rcr-2"><span class="part__num" aria-hidden="true">02</span><span data-src-lead="P33">The problem.</span></h3>
           <p class="part__body" data-src-body="P33">When you have a child who needs extra care in developing cognitive and motor skills, keeping track of daily exercises is difficult. Further, when you have multiple care providers for your children, appointments and notes can be housed across multiple platforms. Lastly, in the hustle of trying to care for your children, it’s easy to overlook the small wins.</p>
         </section>
+        <section class="part part--intro part--built">
+          <h3 class="part__head" id="rcr-3"><span class="part__num" aria-hidden="true">03</span><span data-src-lead="P34">What I built.</span></h3>
+          <p class="part__body" data-src-body="P34">Roll, Crawl, RUN gives parents a place to create and track developmental milestones. The app has preset and customizable milestones based on age, along with preset and customizable exercises for cognitive and motor improvement. The app also has a calendar function, which allows the user to keep track of personal and medical appointments for their children, and highlights when a child is eligible for new vaccines based on their date of birth. Finally, the app has a journal with two entry types, which allows the user to log personal thoughts and moments, along with formal medical and care team notes.</p>
+        </section>
         <figure class="plate plate--phone">
           <a class="zoom" href="assets/media/app/app-home-1013.webp" data-width="1013" data-height="2000">
             <img src="assets/media/app/app-home-400.webp"
@@ -289,9 +293,10 @@
       </div>
 
       <div class="entry__body">
+
         <section class="part">
-          <h3 class="part__head" id="rcr-3"><span class="part__num" aria-hidden="true">03</span><span data-src-lead="P34">What I built.</span></h3>
-          <p class="part__body" data-src-body="P34">Roll, Crawl, RUN gives parents a place to create and track developmental milestones. The app has preset and customizable milestones based on age, along with preset and customizable exercises for cognitive and motor improvement. The app also has a calendar function, which allows the user to keep track of personal and medical appointments for their children, and highlights when a child is eligible for new vaccines based on their date of birth. Finally, the app has a journal with two entry types, which allows the user to log personal thoughts and moments, along with formal medical and care team notes.</p>
+          <h3 class="part__head" id="rcr-4"><span class="part__num" aria-hidden="true">04</span><span data-src-lead="P35">How I tested it.</span></h3>
+          <p class="part__body" data-src-body="P35">I tested the app by developing each section of each tab one by one. Using ChatGPT, I gave my instructions on what my view of each part was going to be, and the tool provided detailed instructions to Claude Code on how to implement this into the app. Then, once Claude processed each step, I had ChatGPT develop acceptance tests to confirm the features were working correctly. I explored the app on a desktop computer and a physical iPhone many times during the development of each app tab, reviewing every feature and page, identifying aesthetic and functional issues, and refining the design to establish what I liked and didn’t like. </p>
         </section>
 
         <div class="phone-row" role="group" aria-label="Roll, Crawl, RUN screens">
@@ -329,10 +334,6 @@
           </figure>
         </div>
 
-        <section class="part">
-          <h3 class="part__head" id="rcr-4"><span class="part__num" aria-hidden="true">04</span><span data-src-lead="P35">How I tested it.</span></h3>
-          <p class="part__body" data-src-body="P35">I tested the app by developing each section of each tab one by one. Using ChatGPT, I gave my instructions on what my view of each part was going to be, and the tool provided detailed instructions to Claude Code on how to implement this into the app. Then, once Claude processed each step, I had ChatGPT develop acceptance tests to confirm the features were working correctly. I explored the app on a desktop computer and a physical iPhone many times during the development of each app tab, reviewing every feature and page, identifying aesthetic and functional issues, and refining the design to establish what I liked and didn’t like. </p>
-        </section>
         <section class="part">
           <h3 class="part__head" id="rcr-5"><span class="part__num" aria-hidden="true">05</span><span data-src-lead="P36">What I changed.</span></h3>
           <p class="part__body" data-src-body="P36">Claude programmed repetitive language when pulling information from the websites I wanted it to reference or get guides from, so I moved all external source references to disclaimer sections throughout the app. There were issues with windows that didn’t function properly or extended beyond the screen, such as date and time trackers, so I noted each one and instructed Claude to refine them. There were tools that didn’t work or overlapped in odd ways, such as a journal entry starting automatically if the user swapped between child profiles on a specific page, and I clearly explained what was happening and how it needed to change. Much of the design was cluttered and repetitive in the first iteration, so I directed the tools on what to remove and what to condense. Further, I read through every prompt ChatGPT prepared for Claude, catching instructions that strayed from my vision for the app, such as a lengthy integration of the calendar function that would have merged many of the milestones and exercises with the calendar, something I wanted to keep strictly separate. I voiced this concern, which prevented a regression testing session lasting over an hour that would have needed to be redone.</p>

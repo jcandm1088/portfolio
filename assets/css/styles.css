@@ -379,15 +379,19 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
 /* Summary and The problem share the column beside the primary image */
 .entry__intro--document { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
 .entry__intro--phone    { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
-.entry__intro--document,
-.entry__intro--phone {
+.entry__intro--document {
   grid-template-rows: auto 1fr;
   grid-template-areas: "lead figure" "intro figure";
+}
+.entry__intro--phone {
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "lead figure" "intro figure" "built figure";
 }
 .entry__intro--document > .part--lead,
 .entry__intro--phone > .part--lead  { grid-area: lead; }
 .entry__intro--document > .part--intro,
 .entry__intro--phone > .part--intro { grid-area: intro; }
+.entry__intro--phone > .part--built { grid-area: built; }
 .entry__intro--document > .plate,
 .entry__intro--phone > .plate { grid-area: figure; }
 .entry__intro--wide     { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4.5vw, 56px); }
@@ -431,16 +435,13 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
   line-height: 1.35;
   color: var(--forest);
   margin: 0;
-  display: flex; gap: 14px; align-items: baseline;
+  display: flex; gap: .5em; align-items: baseline;
 }
-.part__num {
-  font-family: var(--sans);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  color: var(--plum);
-  min-width: 1.4rem;
-  font-variant-numeric: tabular-nums;
+.part__num {                     /* R-029: same family, size, weight, colour as the heading */
+  font: inherit;
+  color: inherit;
+  min-width: 1.5em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .part--lead .part__head { margin-bottom: .6rem; }
 .part--lead .part__body { max-width: var(--measure); }
@@ -630,6 +631,7 @@ html.has-lightbox { overflow: hidden; }
     grid-template-areas: "lead" "figure" "intro";
     row-gap: 24px;
   }
+  .entry__intro--phone { grid-template-areas: "lead" "figure" "intro" "built"; }
   .entry__intro--wide { row-gap: 24px; }
   .part--intro { margin-top: 0; }
   .entry__intro--document .plate { max-width: 460px; }
