@@ -17,6 +17,18 @@ const norm = (s) => s.replace(/\s+/g, " ").trim();
 const results = [];
 const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail });
 
+// Wording changes the author has explicitly authorized but has NOT yet made in
+// the source document. Each must match BOTH the exact current source text and
+// the exact approved website text; anything else fails. Once the source document
+// is updated, the entry reports "reconciled" and should be deleted from this list.
+const AUTHORIZED = {
+  P9:  { ref: "R-005", source: "Entry 1 - Daily WTE Briefing",
+         website: "Entry 1 - Monthly WTE Briefing" },
+  P20: { ref: "R-011", source: "Entry 2 - Evidence Skill Practice - Trial Simulation",
+         website: "Entry 2 - Trial Objection Simulator" },
+};
+const authorized = [];
+
 const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   "What I changed.", "Limits and supervision.", "What this shows.", "See it."];
 
@@ -62,6 +74,19 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   ids.forEach((id, i) => {
     const want = norm(src[i] || "");
     const got = norm(byId[id][0].text || "");
+    const auth = AUTHORIZED[id];
+    if (auth && want === got) {
+      check(`text ${id}`, true);
+      authorized.push(`${id} (${auth.ref}): RECONCILED, source document now matches; remove from AUTHORIZED`);
+      return;
+    }
+    if (auth) {
+      const ok = byId[id].length === 1 && want === auth.source && got === auth.website;
+      check(`authorized difference ${id} (${auth.ref}) matches approved wording exactly`, ok,
+        `\n    SOURCE:  ${want}\n    WEBSITE: ${got}`);
+      if (ok) authorized.push(`${id} (${auth.ref})\n      source:  ${want}\n      website: ${got}`);
+      return;
+    }
     const ok = byId[id].length === 1 && want === got;
     check(`text ${id}`, ok, ok ? "" : `\n    SOURCE:  ${want}\n    WEBSITE: ${got}`);
   });
@@ -77,13 +102,21 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   for (const [id, href] of Object.entries(dom.hrefs)) {
     const srcText = src[ids.indexOf(id)];
     check(`See it URL ${id} matches source`, srcText.includes(href) && !href.endsWith("."), href);
-    const buttons = await page.$$eval(`a.button--primary[href="${href}"]`, (a) => a.length);
-    check(`live-project buttons use same URL (${href})`, buttons === 2, `${buttons} buttons`);
+    const inSeeIt = await page.$$eval(`.part--see a.button--primary[href="${href}"]`, (a) => a.length);
+    const all = await page.$$eval(`a.button--primary[href="${href}"]`, (a) => a.length);
+    const off = await page.$$eval(`a[href^="http"]`, (as, h) => as.filter((a) => a.hostname === new URL(h).hostname && a.pathname.replace(/\/$/, "") === new URL(h).pathname.replace(/\/$/, "") && a.getAttribute("href") !== h).length, href);
+    check(`See it has a project button using the source URL (${href})`, inSeeIt === 1, `${inSeeIt} in See it, ${all} total`);
+    check(`no link points to a variant of ${href}`, off === 0, `${off} variants`);
   }
   const domOrder = dom.blocks.map((b) => b.id);
   const sorted = [...domOrder].filter((v, i, a) => a.indexOf(v) === i);
   check("content order follows source order (P3 link handled separately)",
     JSON.stringify(sorted.filter((x) => x !== "P3")) === JSON.stringify(ids.filter((x) => x !== "P3")));
+
+  // 3b. The entry index repeats each entry title exactly.
+  const idx = await page.evaluate(() => [...document.querySelectorAll(".index__name")].map((e) => e.textContent));
+  const titles = await page.evaluate(() => [...document.querySelectorAll(".entry__title")].map((e) => e.textContent));
+  check("entry index titles match entry headings", JSON.stringify(idx) === JSON.stringify(titles), idx.join(" | "));
 
   // 4. Everything visible in <main> that is NOT source prose (for human review).
   const extra = await page.evaluate(() => {
@@ -113,6 +146,8 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
 
   const failed = results.filter((r) => !r.ok);
   results.forEach((r) => console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}${r.detail && !r.ok ? "  " + r.detail : ""}`));
+  console.log(`\nAuthorized wording differences from the source document (pending source update):`);
+  authorized.forEach((a) => console.log(`  · ${a}`));
   console.log(`\nInterface text outside the source prose (review that none of it is a substantive claim):`);
   extra.forEach((e) => console.log(`  · ${e}`));
   console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);

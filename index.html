@@ -6,7 +6,7 @@
   <title>Jesse Cherry · Portfolio</title>
   <meta name="description" content="Professional profile and AI-assisted portfolio entries of Jesse Cherry.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#F7F4ED">
+  <meta name="theme-color" content="#233F35">
   <meta name="robots" content="noindex">
   <link rel="preload" href="assets/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,9 +14,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <div id="top" class="top-anchor" tabindex="-1"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Sections">
       <a class="nav__brand" href="#about">Jesse Cherry</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
@@ -38,7 +39,7 @@
     <section class="profile" id="about" aria-labelledby="profile-name" data-section>
       <div class="profile__inner">
         <div class="profile__text">
-          <p class="eyebrow">Portfolio</p>
+          <p class="eyebrow">Professional AI Portfolio</p>
           <h1 class="profile__name" id="profile-name" data-src="P0">Jesse Cherry</h1>
           <p class="profile__school" data-src="P1">Howard University School of Law, ‘27</p>
 
@@ -65,8 +66,8 @@
       <nav class="index" aria-labelledby="index-title">
         <h2 class="index__title" id="index-title">Portfolio entries</h2>
         <ol class="index__list">
-          <li><a href="#wte"><span class="index__num">Entry 1</span><span class="index__name">Daily WTE Briefing</span><span class="index__arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="#trial"><span class="index__num">Entry 2</span><span class="index__name">Evidence Skill Practice - Trial Simulation</span><span class="index__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="#wte"><span class="index__num">Entry 1</span><span class="index__name">Monthly WTE Briefing</span><span class="index__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="#trial"><span class="index__num">Entry 2</span><span class="index__name">Trial Objection Simulator</span><span class="index__arrow" aria-hidden="true">&rarr;</span></a></li>
           <li><a href="#rcr"><span class="index__num">Entry 3</span><span class="index__name">Roll, Crawl, RUN personal App</span><span class="index__arrow" aria-hidden="true">&rarr;</span></a></li>
         </ol>
       </nav>
@@ -76,46 +77,43 @@
     <article class="entry entry--wte" id="wte" aria-labelledby="wte-title" data-section>
       <header class="entry__head">
         <p class="entry__num" data-src-heading="P9">Entry 1</p>
-        <h2 class="entry__title" id="wte-title">Daily WTE Briefing</h2>
+        <h2 class="entry__title" id="wte-title" data-authorized-title="P9">Monthly WTE Briefing</h2>
       </header>
 
       <div class="entry__intro entry__intro--document">
         <section class="part part--lead">
           <h3 class="part__head" id="wte-1"><span class="part__num" aria-hidden="true">01</span><span data-src-lead="P10">Summary.</span></h3>
           <p class="part__body" data-src-body="P10">This project is an automatically updating monthly briefing that informs the reader about legal developments (statutory changes and major cases) and news in the field of wills, trusts, and estates (WTE).</p>
-          <ul class="actions">
-            <li><a class="button button--primary" href="https://claude.ai/artifact/1zVQU36knrwfgeeyGDuaLn" rel="noopener">Open the live briefing <span aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="button" href="assets/media/docs/wte-sample-briefing.pdf">View Full Sample Briefing (PDF)</a></li>
-          </ul>
+        </section>
+        <section class="part part--intro">
+          <h3 class="part__head" id="wte-2"><span class="part__num" aria-hidden="true">02</span><span data-src-lead="P11">The problem.</span></h3>
+          <p class="part__body" data-src-body="P11">An estate planning attorney needs to stay current on statutory updates to their state probate code, along with major changes to federal taxes that impact estate planning. Additionally, every lawyer needs to be cognizant of developments in artificial intelligence and how it will impact their business. Prior to creating this briefing, I was unaware of estate planning updates outside of newsletters and was not staying on top of developments in artificial intelligence that could have far-reaching impacts on my future clients.</p>
         </section>
         <figure class="plate plate--document">
           <a class="zoom" href="assets/media/wte/wte-page-1-1700.webp" data-width="1700" data-height="2200">
             <img src="assets/media/wte/wte-page-1-900.webp" width="900" height="1165" loading="eager"
-                 alt="Page 1 of the sample WTE Today briefing: a purple masthead reading Prepared by Jesse Cherry, an opening summary of the edition, and the first item under Federal Legislation, Estate Tax.">
+                 alt="Page 1 of the example WTE Today briefing: a purple masthead reading Prepared by Jesse Cherry, the label Monthly Estate Planning and WTE Briefing, an opening summary of the edition, and the first item under Federal Legislation, Estate Tax.">
             <span class="zoom__hint" aria-hidden="true">Enlarge</span>
           </a>
-          <figcaption>Sample briefing, page 1 of 4</figcaption>
+          <figcaption>Example briefing, page 1 of 4</figcaption>
         </figure>
       </div>
 
       <div class="entry__body">
-        <section class="part">
-          <h3 class="part__head" id="wte-2"><span class="part__num" aria-hidden="true">02</span><span data-src-lead="P11">The problem.</span></h3>
-          <p class="part__body" data-src-body="P11">An estate planning attorney needs to stay current on statutory updates to their state probate code, along with major changes to federal taxes that impact estate planning. Additionally, every lawyer needs to be cognizant of developments in artificial intelligence and how it will impact their business. Prior to creating this briefing, I was unaware of estate planning updates outside of newsletters and was not staying on top of developments in artificial intelligence that could have far-reaching impacts on my future clients.</p>
-        </section>
-        <section class="part">
-          <h3 class="part__head" id="wte-3"><span class="part__num" aria-hidden="true">03</span><span data-src-lead="P12">What I built.</span></h3>
-          <p class="part__body" data-src-body="P12">Using Claude Projects, I developed a news briefing to keep me abreast of updates to the WTE legal landscape. This briefing runs monthly and covers federal and Georgia-specific estate planning laws and tax updates, along with major state and federal AI regulation. The tool is bound by a set of strict rules describing what it must present, which include providing a reputable link for each source, along with a claim that the tool has checked and verified the source, and an explanation of why that source and its content are meaningful to practitioners. The tool is also restricted by time, so it must stay current and not report on issues that are dated beyond a one-month lookback period. If the tool identifies a potentially valuable source but cannot gain specific access to its text (for example, due to a website blocking automated access), there is also an allotted section for sources that the tool could not fully verify.</p>
-        </section>
-
-        <figure class="plate plate--document plate--single">
-          <a class="zoom" href="assets/media/wte/wte-page-2-1700.webp" data-width="1700" data-height="2200">
-            <img src="assets/media/wte/wte-page-2-900.webp" width="900" height="1165" loading="lazy"
-                 alt="Page 2 of the sample briefing: items on an Illinois appellate order about nonexistent citations and on 2027 estate and gift exemption amounts, each with an underlying development date, what happened, why it matters, and a linked source.">
-            <span class="zoom__hint" aria-hidden="true">Enlarge</span>
-          </a>
-          <figcaption>Sample briefing, page 2 of 4</figcaption>
-        </figure>
+        <div class="split split--figure-left">
+          <section class="part part--intro">
+            <h3 class="part__head" id="wte-3"><span class="part__num" aria-hidden="true">03</span><span data-src-lead="P12">What I built.</span></h3>
+            <p class="part__body" data-src-body="P12">Using Claude Projects, I developed a news briefing to keep me abreast of updates to the WTE legal landscape. This briefing runs monthly and covers federal and Georgia-specific estate planning laws and tax updates, along with major state and federal AI regulation. The tool is bound by a set of strict rules describing what it must present, which include providing a reputable link for each source, along with a claim that the tool has checked and verified the source, and an explanation of why that source and its content are meaningful to practitioners. The tool is also restricted by time, so it must stay current and not report on issues that are dated beyond a one-month lookback period. If the tool identifies a potentially valuable source but cannot gain specific access to its text (for example, due to a website blocking automated access), there is also an allotted section for sources that the tool could not fully verify.</p>
+          </section>
+          <figure class="plate plate--document">
+            <a class="zoom" href="assets/media/wte/wte-page-2-1700.webp" data-width="1700" data-height="2200">
+              <img src="assets/media/wte/wte-page-2-900.webp" width="900" height="1165" loading="lazy"
+                   alt="Page 2 of the example briefing: items on an Illinois appellate order about nonexistent citations and on 2027 estate and gift exemption amounts, each with an underlying development date, what happened, why it matters, and a linked source.">
+              <span class="zoom__hint" aria-hidden="true">Enlarge</span>
+            </a>
+            <figcaption>Example briefing, page 2 of 4</figcaption>
+          </figure>
+        </div>
 
         <section class="part">
           <h3 class="part__head" id="wte-4"><span class="part__num" aria-hidden="true">04</span><span data-src-lead="P13">How I tested it.</span></h3>
@@ -125,29 +123,29 @@
           <h3 class="part__head" id="wte-5"><span class="part__num" aria-hidden="true">05</span><span data-src-lead="P14">What I changed.</span></h3>
           <p class="part__body" data-src-body="P14">Initially the tool was set to run daily. The first major issue that arose was the tool’s focus on grabbing any content it could to reach its daily maximum of five items. This resulted in the brief being flooded with obscure and minor adjustments to IRS tax provisions that the average practitioner has little use for. In response, I set a limit on which categories the tool could provide updates for within each brief. A second major issue was the lack of updates each brief was initially yielding, due to the relatively quiet nature of this area of law in the news. To account for this issue, I adjusted the lookback period at which the tool could pull updates from one week prior to one month. This provided a more robust and valuable list of brief items.</p>
         </section>
-        <section class="part">
-          <h3 class="part__head" id="wte-6"><span class="part__num" aria-hidden="true">06</span><span data-src-lead="P15">Limits and supervision.</span></h3>
-          <p class="part__body" data-src-body="P15">Every web source must still be independently verified for accuracy. The briefing is also significantly hindered by its inability to access web sources that block automated access, which often include the most valuable information and updates. For these unverifiable sources, I continue to tweak the input instructions to have the tool give an estimate of what a potentially valuable source provides, including pulling summaries from secondary sources.</p>
-        </section>
-
         <div class="plate-row plate-row--two">
           <figure class="plate plate--document">
             <a class="zoom" href="assets/media/wte/wte-page-3-1700.webp" data-width="1700" data-height="2200">
               <img src="assets/media/wte/wte-page-3-900.webp" width="900" height="1165" loading="lazy"
-                   alt="Page 3 of the sample briefing: items on a Sixth Circuit trust ruling and an AI estate planning module, followed by the heading Could Not Verify.">
+                   alt="Page 3 of the example briefing: items on a Sixth Circuit ruling voiding a pure trust and on an AI estate planning module for financial advisors.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Sample briefing, page 3 of 4</figcaption>
+            <figcaption>Example briefing, page 3 of 4</figcaption>
           </figure>
           <figure class="plate plate--document">
             <a class="zoom" href="assets/media/wte/wte-page-4-1700.webp" data-width="1700" data-height="2200">
               <img src="assets/media/wte/wte-page-4-900.webp" width="900" height="1165" loading="lazy"
-                   alt="Page 4 of the sample briefing: the Could Not Verify list of four items the tool could not confirm, and closing notes on what the edition excluded.">
+                   alt="Page 4 of the example briefing: the Could Not Verify list of four items the tool could not confirm, and closing notes on what the edition excluded.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Sample briefing, page 4 of 4: Could Not Verify</figcaption>
+            <figcaption>Example briefing, page 4 of 4: Could Not Verify</figcaption>
           </figure>
         </div>
+
+        <section class="part">
+          <h3 class="part__head" id="wte-6"><span class="part__num" aria-hidden="true">06</span><span data-src-lead="P15">Limits and supervision.</span></h3>
+          <p class="part__body" data-src-body="P15">Every web source must still be independently verified for accuracy. The briefing is also significantly hindered by its inability to access web sources that block automated access, which often include the most valuable information and updates. For these unverifiable sources, I continue to tweak the input instructions to have the tool give an estimate of what a potentially valuable source provides, including pulling summaries from secondary sources.</p>
+        </section>
 
         <section class="part">
           <h3 class="part__head" id="wte-7"><span class="part__num" aria-hidden="true">07</span><span data-src-lead="P16">What this shows.</span></h3>
@@ -170,7 +168,7 @@
     <article class="entry entry--trial" id="trial" aria-labelledby="trial-title" data-section>
       <header class="entry__head">
         <p class="entry__num" data-src-heading="P20">Entry 2</p>
-        <h2 class="entry__title" id="trial-title">Evidence Skill Practice - Trial Simulation</h2>
+        <h2 class="entry__title" id="trial-title" data-authorized-title="P20">Trial Objection Simulator</h2>
       </header>
 
       <div class="entry__intro entry__intro--wide">
@@ -190,7 +188,7 @@
                  alt="Evidence Lab simulation in progress: a cross-examination transcript of a fictional witness with the pending question highlighted, and Continue and Objection buttons below.">
             <span class="zoom__hint" aria-hidden="true">Enlarge</span>
           </a>
-          <figcaption>Live simulation: the question is pending</figcaption>
+          <figcaption>Pending question in a live simulation</figcaption>
         </figure>
       </div>
 
@@ -213,7 +211,7 @@
                  alt="Evidence Lab setup screen with choices for trial type, examination, difficulty and evidentiary focus, beside an About this tool governance card describing purpose, limitations and testing.">
             <span class="zoom__hint" aria-hidden="true">Enlarge</span>
           </a>
-          <figcaption>Scenario setup and the governance card</figcaption>
+          <figcaption>Simulator setup page with fact pattern options</figcaption>
         </figure>
 
         <section class="part">
@@ -273,24 +271,24 @@
             <li><a class="button button--primary" href="https://jcandm1088.github.io/roll-crawl-run/" rel="noopener">Open Roll, Crawl, RUN <span aria-hidden="true">&nearr;</span></a></li>
           </ul>
         </section>
+        <section class="part part--intro">
+          <h3 class="part__head" id="rcr-2"><span class="part__num" aria-hidden="true">02</span><span data-src-lead="P33">The problem.</span></h3>
+          <p class="part__body" data-src-body="P33">When you have a child who needs extra care in developing cognitive and motor skills, keeping track of daily exercises is difficult. Further, when you have multiple care providers for your children, appointments and notes can be housed across multiple platforms. Lastly, in the hustle of trying to care for your children, it’s easy to overlook the small wins.</p>
+        </section>
         <figure class="plate plate--phone">
           <a class="zoom" href="assets/media/app/app-home-1013.webp" data-width="1013" data-height="2000">
             <img src="assets/media/app/app-home-400.webp"
                  srcset="assets/media/app/app-home-400.webp 400w, assets/media/app/app-home-1013.webp 1013w"
-                 sizes="(min-width: 900px) 280px, 60vw"
+                 sizes="(min-width: 900px) 340px, 60vw"
                  width="1013" height="2000" loading="eager"
                  alt="Roll, Crawl, RUN Home screen for a demonstration child profile, showing the child's age, quick actions to record a milestone, add a journal entry or add an event, and milestone progress by category.">
             <span class="zoom__hint" aria-hidden="true">Enlarge</span>
           </a>
-          <figcaption>Home</figcaption>
+          <figcaption>Application Home Screen</figcaption>
         </figure>
       </div>
 
       <div class="entry__body">
-        <section class="part">
-          <h3 class="part__head" id="rcr-2"><span class="part__num" aria-hidden="true">02</span><span data-src-lead="P33">The problem.</span></h3>
-          <p class="part__body" data-src-body="P33">When you have a child who needs extra care in developing cognitive and motor skills, keeping track of daily exercises is difficult. Further, when you have multiple care providers for your children, appointments and notes can be housed across multiple platforms. Lastly, in the hustle of trying to care for your children, it’s easy to overlook the small wins.</p>
-        </section>
         <section class="part">
           <h3 class="part__head" id="rcr-3"><span class="part__num" aria-hidden="true">03</span><span data-src-lead="P34">What I built.</span></h3>
           <p class="part__body" data-src-body="P34">Roll, Crawl, RUN gives parents a place to create and track developmental milestones. The app has preset and customizable milestones based on age, along with preset and customizable exercises for cognitive and motor improvement. The app also has a calendar function, which allows the user to keep track of personal and medical appointments for their children, and highlights when a child is eligible for new vaccines based on their date of birth. Finally, the app has a journal with two entry types, which allows the user to log personal thoughts and moments, along with formal medical and care team notes.</p>
@@ -303,7 +301,7 @@
                    alt="Growth tab with entries for Progress, Milestone Library, Goals and Exercises, and What to Expect at Every Age.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Growth</figcaption>
+            <figcaption>Growth tab</figcaption>
           </figure>
           <figure class="plate plate--phone">
             <a class="zoom" href="assets/media/app/app-calendar-1017.webp" data-width="1017" data-height="2000">
@@ -311,7 +309,7 @@
                    alt="Calendar tab with an Add event button and a November 2026 month view.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Calendar</figcaption>
+            <figcaption>Calendar tool</figcaption>
           </figure>
           <figure class="plate plate--phone">
             <a class="zoom" href="assets/media/app/app-calendar-overlays-1013.webp" data-width="1013" data-height="2000">
@@ -319,7 +317,7 @@
                    alt="Calendar filters for medical appointments, personal events and the recommended vaccine schedule, with the next recommended vaccinations and a note that the child's healthcare provider determines the individual schedule.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Calendar filters and vaccine schedule</figcaption>
+            <figcaption>Calendar viewing filters</figcaption>
           </figure>
           <figure class="plate plate--phone">
             <a class="zoom" href="assets/media/app/app-journal-1005.webp" data-width="1005" data-height="2000">
@@ -327,7 +325,7 @@
                    alt="Journal tab with filters for personal reflections, care notes and unanswered questions, and a care note containing a question for the provider.">
               <span class="zoom__hint" aria-hidden="true">Enlarge</span>
             </a>
-            <figcaption>Journal</figcaption>
+            <figcaption>Journal tool</figcaption>
           </figure>
         </div>
 
