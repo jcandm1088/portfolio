@@ -54,9 +54,16 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
       if (el.dataset.srcLead) {
         const id = el.dataset.srcLead;
         const body = document.querySelector(`[data-src-body="${id}"]`);
-        out.blocks.push({ id, text: `${t(el)} ${t(body)}`, lead: t(el) });
-        const a = body.querySelector("a[href^='http']");
-        if (a) out.hrefs[id] = a.getAttribute("href");
+        if (body) {
+          out.blocks.push({ id, text: `${t(el)} ${t(body)}`, lead: t(el) });
+        } else {
+          // "See it" paragraphs: the URL is not displayed (R-019); it lives in the
+          // button(s) tagged with the same source paragraph id.
+          const links = document.querySelector(`[data-src-link="${id}"]`);
+          const btn = links && links.querySelector("a.button--primary");
+          out.blocks.push({ id, linkOnly: true, lead: t(el), href: btn ? btn.getAttribute("href") : null });
+          if (btn) out.hrefs[id] = btn.getAttribute("href");
+        }
       }
     });
     const li = document.querySelector("[data-src-href]");
@@ -76,6 +83,17 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   ids.forEach((id, i) => {
     const want = norm(src[i] || "");
     const got = norm(byId[id][0].text || "");
+    const blk = byId[id][0];
+    if (blk.linkOnly) {
+      // The source paragraph must be exactly "See it." plus a URL (optionally a
+      // closing period), so that no prose can be hidden behind a button, and that
+      // URL must be the button's exact destination.
+      const m = want.match(/^See it\. (https?:\/\/\S+?)\.?$/);
+      const ok = byId[id].length === 1 && !!m && blk.lead.trim() === "See it." && blk.href === (m && m[1]);
+      check(`link paragraph ${id}: heading shown, button destination equals source URL`, ok,
+        `\n    SOURCE:  ${want}\n    HEADING: ${blk.lead}\n    BUTTON:  ${blk.href}`);
+      return;
+    }
     const auth = AUTHORIZED[id];
     if (auth && want === got) {
       check(`text ${id}`, true);
@@ -104,6 +122,8 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   for (const [id, href] of Object.entries(dom.hrefs)) {
     const srcText = src[ids.indexOf(id)];
     check(`See it URL ${id} matches source`, srcText.includes(href) && !href.endsWith("."), href);
+    const shown = await page.$$eval(`.part--see`, (ss, h) => ss.filter((x) => x.innerText.includes(h)).length, href);
+    check(`See it does not display the raw URL ${href} (R-019)`, shown === 0, `${shown}`);
     const inSeeIt = await page.$$eval(`.part--see a.button--primary[href="${href}"]`, (a) => a.length);
     const all = await page.$$eval(`a.button--primary[href="${href}"]`, (a) => a.length);
     const off = await page.$$eval(`a[href^="http"]`, (as, h) => as.filter((a) => a.hostname === new URL(h).hostname && a.pathname.replace(/\/$/, "") === new URL(h).pathname.replace(/\/$/, "") && a.getAttribute("href") !== h).length, href);
