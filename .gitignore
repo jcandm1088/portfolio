@@ -1,12 +1,40 @@
 # ---------------------------------------------------------------
 # Publication guard for a PUBLIC repository.
-# Images and the sample PDF stay out of git until the author
-# approves each one for public use. To approve an asset, add a
-# "!" exception line below for that file and commit it.
+# Media stays out of git unless the author has approved that exact
+# file for public use. Each approved file is listed by name below;
+# anything else added to assets/media/ remains excluded.
 # ---------------------------------------------------------------
 assets/media/**
 !assets/media/
 !assets/media/*/
+
+# Approved by the author for public display (CP4-B): 26 metadata-stripped WebP files
+!assets/media/app/app-calendar-1017.webp
+!assets/media/app/app-calendar-400.webp
+!assets/media/app/app-calendar-overlays-1013.webp
+!assets/media/app/app-calendar-overlays-400.webp
+!assets/media/app/app-growth-1012.webp
+!assets/media/app/app-growth-400.webp
+!assets/media/app/app-home-1013.webp
+!assets/media/app/app-home-400.webp
+!assets/media/app/app-journal-1005.webp
+!assets/media/app/app-journal-400.webp
+!assets/media/profile/headshot-480.webp
+!assets/media/profile/headshot-800.webp
+!assets/media/trial/trial-cross-1000.webp
+!assets/media/trial/trial-cross-2000.webp
+!assets/media/trial/trial-ruling-1000.webp
+!assets/media/trial/trial-ruling-2000.webp
+!assets/media/trial/trial-setup-1000.webp
+!assets/media/trial/trial-setup-2000.webp
+!assets/media/wte/wte-page-1-1700.webp
+!assets/media/wte/wte-page-1-900.webp
+!assets/media/wte/wte-page-2-1700.webp
+!assets/media/wte/wte-page-2-900.webp
+!assets/media/wte/wte-page-3-1700.webp
+!assets/media/wte/wte-page-3-900.webp
+!assets/media/wte/wte-page-4-1700.webp
+!assets/media/wte/wte-page-4-900.webp
 
 # Original source materials and working files never belong here
 *.docx
