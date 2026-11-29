@@ -64,6 +64,7 @@
   --gutter: clamp(16px, 4.5vw, 48px);
   --nav-h: 64px;
   --radius: 3px;
+  --name-size: clamp(2.5rem, 6.2vw, 4.25rem);
 }
 
 /* ---------- Base ---------- */
@@ -155,7 +156,7 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
   white-space: nowrap;
 }
 .nav__brand:hover { color: #fff; }
-.nav__menu { display: flex; gap: clamp(16px, 2.4vw, 34px); }
+.nav__menu { display: flex; gap: clamp(16px, 2.4vw, 34px); margin-right: auto; }
 .nav__link {
   position: relative;
   display: inline-block;
@@ -246,7 +247,7 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
 .profile__name {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 6.2vw, 4.25rem);
+  font-size: var(--name-size);
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--forest);
@@ -283,7 +284,10 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
 
 .profile__portrait {
   position: relative;
-  margin-top: 8px;
+  /* R-028: top edge aligns with the top of the lettering in the name:
+     eyebrow line (0.75rem x 1.65) + its 1rem margin + the glyphs' offset
+     inside the heading's line box (measured at 0.045 x the name size). */
+  margin-top: calc(0.75rem * 1.65 + 1rem + var(--name-size) * 0.045);
 }
 .profile__portrait::before {          /* offset hairline frame */
   content: "";
@@ -409,12 +413,6 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
 .split > .part { grid-area: text; }
 .split > .plate { grid-area: figure; }
 .split > .part--intro { margin-top: 0; padding-top: 0; border-top: 0; }
-.part--lead .part__body {
-  font-family: var(--serif);
-  font-size: clamp(1.125rem, 1.9vw, 1.3125rem);
-  line-height: 1.65;
-  color: var(--ink);
-}
 
 /* Written parts: heading column + text column */
 .entry__body > .part {
@@ -444,7 +442,8 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
   min-width: 1.4rem;
   font-variant-numeric: tabular-nums;
 }
-.part--lead .part__head { margin-bottom: .75rem; }
+.part--lead .part__head { margin-bottom: .6rem; }
+.part--lead .part__body { max-width: var(--measure); }
 .part__body { margin: 0; }
 .part__body > :last-child { margin-bottom: 0; }
 
@@ -513,6 +512,12 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
 @media (hover: none) { .zoom__hint { opacity: .9; } }
 
 .plate--single { max-width: 560px; }
+@media (min-width: 1021px) {
+  .entry__body > .plate-row--two { margin-left: calc((15rem + clamp(24px, 4vw, 56px)) / 2); }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .entry__body > .plate-row--two { margin-left: calc((12rem + clamp(24px, 4vw, 56px)) / 2); }
+}
 .plate--wide { max-width: 100%; }
 
 .plate-row--two {

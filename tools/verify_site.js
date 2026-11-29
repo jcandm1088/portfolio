@@ -26,6 +26,8 @@ const AUTHORIZED = {
          website: "Entry 1 - Monthly WTE Briefing" },
   P20: { ref: "R-011", source: "Entry 2 - Evidence Skill Practice - Trial Simulation",
          website: "Entry 2 - Trial Objection Simulator" },
+  P30: { ref: "R-025", source: "Entry 3 - Roll, Crawl, RUN personal App",
+         website: "Entry 3 - Roll, Crawl, Run App" },
 };
 const authorized = [];
 
