@@ -427,6 +427,10 @@ a:hover { text-decoration-color: currentColor; color: var(--plum); }
   border-top: 1px solid var(--rule);
 }
 .entry__body > .part:first-child { border-top: 0; padding-top: 0; }
+/* R-032: Entry 3 divider between the opening layout and 04, spaced like the other dividers
+   (16px above the rule, 20px below) */
+.entry--rcr .entry__intro { margin-bottom: 16px; }
+.entry--rcr .entry__body > .part:first-child { border-top: 1px solid var(--rule); padding-top: 20px; }
 
 .part__head {
   font-family: var(--serif);
