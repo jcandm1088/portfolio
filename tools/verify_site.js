@@ -21,14 +21,16 @@ const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail }
 // the source document. Each must match BOTH the exact current source text and
 // the exact approved website text; anything else fails. Once the source document
 // is updated, the entry reports "reconciled" and should be deleted from this list.
+// R-005 (Entry 1) and R-011 (Entry 2) were reconciled in the source document (CP4-A).
+// R-025 remains: the updated source reads "RUN" where the authorized title reads "Run".
 const AUTHORIZED = {
-  P9:  { ref: "R-005", source: "Entry 1 - Daily WTE Briefing",
-         website: "Entry 1 - Monthly WTE Briefing" },
-  P20: { ref: "R-011", source: "Entry 2 - Evidence Skill Practice - Trial Simulation",
-         website: "Entry 2 - Trial Objection Simulator" },
-  P30: { ref: "R-025", source: "Entry 3 - Roll, Crawl, RUN personal App",
+  P30: { ref: "R-025 (unresolved: source capitalization)", source: "Entry 3 - Roll, Crawl, RUN App",
          website: "Entry 3 - Roll, Crawl, Run App" },
 };
+// Entry headings: the website shows the "Entry N" label and the title separately and never
+// displays the separator between them, so a hyphen, en dash or em dash there is treated as
+// the same separator. The label and the title themselves are compared exactly.
+const normHeading = (h) => h.replace(/^(Entry \d+) [-\u2013\u2014] /, "$1 - ");
 const authorized = [];
 
 const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
@@ -81,7 +83,7 @@ const LEADS = ["Summary.", "The problem.", "What I built.", "How I tested it.",
   check("source paragraph count matches rendered blocks", ids.length === src.length,
     `source=${src.length} rendered=${ids.length}`);
   ids.forEach((id, i) => {
-    const want = norm(src[i] || "");
+    const want = normHeading(norm(src[i] || ""));
     const got = norm(byId[id][0].text || "");
     const blk = byId[id][0];
     if (blk.linkOnly) {
