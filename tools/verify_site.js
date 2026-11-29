@@ -21,12 +21,9 @@ const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail }
 // the source document. Each must match BOTH the exact current source text and
 // the exact approved website text; anything else fails. Once the source document
 // is updated, the entry reports "reconciled" and should be deleted from this list.
-// R-005 (Entry 1) and R-011 (Entry 2) were reconciled in the source document (CP4-A).
-// R-025 remains: the updated source reads "RUN" where the authorized title reads "Run".
-const AUTHORIZED = {
-  P30: { ref: "R-025 (unresolved: source capitalization)", source: "Entry 3 - Roll, Crawl, RUN App",
-         website: "Entry 3 - Roll, Crawl, Run App" },
-};
+// All authorized title differences (R-005, R-011, R-025) have been reconciled in the
+// source document (CP4-A, CP4-C). The mechanism is kept for any future authorized change.
+const AUTHORIZED = {};
 // Entry headings: the website shows the "Entry N" label and the title separately and never
 // displays the separator between them, so a hyphen, en dash or em dash there is treated as
 // the same separator. The label and the title themselves are compared exactly.
